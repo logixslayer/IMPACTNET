@@ -1,0 +1,7 @@
+{
+  "name": "ImpactNet",
+  "description": "A high-fidelity NGO coordination and volunteer management platform for real-time community impact.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
