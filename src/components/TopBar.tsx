@@ -12,50 +12,42 @@ export default function TopBar() {
   if (isAuth || isOnboarding) return null;
 
   return (
-    <header className="fixed top-0 right-0 left-0 md:left-72 z-40 bg-surface/80 backdrop-blur-2xl h-20 md:h-24 flex items-center px-6 md:px-12 justify-between border-b border-outline-variant/5 shadow-[0_1px_0_rgba(0,0,0,0.05)]">
-      <div className="flex items-center gap-6">
+    <header className="fixed top-0 left-0 right-0 z-50 glass-header h-16 flex items-center px-4 justify-between max-w-[390px] mx-auto border-b border-outline-variant/10">
+      <div className="flex items-center gap-3">
         {!isHome && (
           <button 
             onClick={() => navigate(-1)}
-            className="w-12 h-12 flex items-center justify-center bg-surface-container-low hover:bg-primary hover:text-white rounded-2xl transition-all duration-300 shadow-sm group"
+            className="p-2 -ml-2 hover:bg-surface-container-low rounded-full transition-colors"
           >
-            <ArrowLeft size={22} className="group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft size={20} className="text-primary" />
           </button>
         )}
-        <div className="flex flex-col">
-          {isHome ? (
-            <>
-              <h1 className="text-xl font-black text-on-surface tracking-tighter uppercase md:hidden">ImpactNet</h1>
-              <div className="hidden md:block">
-                <p className="text-[10px] font-black text-outline uppercase tracking-[0.3em] mb-1">Welcome back</p>
-                <h1 className="text-2xl font-black text-on-surface tracking-tighter">Ravi Thompson 👋</h1>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="hidden md:block text-[10px] font-black text-outline uppercase tracking-[0.3em] mb-1">Current Protocol</p>
-              <h1 className="text-xl md:text-2xl font-black text-primary tracking-tighter uppercase">
-                {location.pathname.split('/')[1].replace('-', ' ')}
-              </h1>
-            </>
-          )}
-        </div>
+        {isHome ? (
+          <div className="flex items-center gap-3">
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYTKADgg5ABiojCdvfjCmgzJpIP61dtKhmKtbQskxqKBGrWHuLEtf-Soj4fhotV6ZJrBav-hTXhhToWzfkvC6mpXJNn1D4tgo6xkWA4yy8XBQrixVYCX9N6-yx5F0FUbfnsteyvxsY1kbkG0H4Z1eeVr71dz52vCrlwkVzODXfYVyJgB_k5n4BYeqlu-VmDrIyxIvAEaAx1md1ibvZd_m2l9AYO4i2-TzvzQkn-cA0bzK54AjuyBRy8DHpEQPTFvhnujzlX80ZEUHb" 
+              alt="Profile"
+              className="w-9 h-9 rounded-full object-cover border border-outline-variant/20"
+            />
+            <span className="font-semibold tracking-tight text-on-surface">Good morning, Ravi 👋</span>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+              <Network size={18} className="text-white" />
+            </div>
+            <h1 className="text-lg font-bold text-primary tracking-tight">ImpactNet</h1>
+          </div>
+        )}
       </div>
-      <div className="flex items-center gap-3 md:gap-6">
-        <div className="hidden lg:flex items-center gap-4 px-6 py-3 bg-emerald-50 rounded-2xl border border-emerald-100/50">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_12px_rgba(16,185,129,0.5)]"></div>
-          <span className="text-[10px] font-black text-emerald-700 uppercase tracking-[0.2em]">All Systems Operational</span>
-        </div>
-        
-        <div className="flex items-center gap-2">
-          <Link to="/notifications" className="w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-all relative group">
-            <Bell size={22} className="text-on-surface-variant group-hover:scale-110 transition-transform" />
-            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-error rounded-full border-2 border-white shadow-sm"></span>
-          </Link>
-          <button className="w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-all group">
-            <MoreVertical size={22} className="text-on-surface-variant group-hover:rotate-90 transition-transform" />
-          </button>
-        </div>
+      <div className="flex items-center gap-2">
+        <Link to="/notifications" className="p-2 rounded-full hover:bg-surface-container-low transition-colors relative">
+          <Bell size={20} className="text-on-surface-variant" />
+          <span className="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+        </Link>
+        <button className="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+          <MoreVertical size={20} className="text-on-surface-variant" />
+        </button>
       </div>
     </header>
   );

@@ -16,103 +16,83 @@ export default function Collaboration() {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="pb-24 md:pb-12"
+      className="pb-24"
     >
-      <section className="p-4 md:p-6">
-        <div className="relative overflow-hidden rounded-[32px] h-56 md:h-64 cta-gradient flex flex-col justify-end p-8 md:p-12 group shadow-2xl shadow-primary/20">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-24 -mt-24 blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary-container/20 rounded-full -ml-20 -mb-20 blur-2xl"></div>
-          <div className="z-10 max-w-2xl">
-            <h2 className="text-white text-3xl md:text-5xl font-black tracking-tighter leading-none mb-4">Multi-NGO Collaboration</h2>
-            <p className="text-white/90 text-sm md:text-lg font-bold tracking-tight">Strengthening global impact through synchronized field operations and real-time resource sharing.</p>
-          </div>
-          <div className="absolute top-8 right-8 opacity-20 scale-[2] md:scale-[3] transition-transform group-hover:rotate-12 duration-700">
+      <section className="p-4">
+        <div className="relative overflow-hidden rounded-[16px] h-44 cta-gradient flex flex-col justify-end p-6 group">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-32 h-32 bg-primary-container/20 rounded-full -ml-16 -mb-16 blur-2xl"></div>
+          <h2 className="text-white text-2xl font-extrabold tracking-tight leading-tight z-10">Multi-NGO Collaboration</h2>
+          <p className="text-white/80 text-sm font-medium z-10 mt-1">Strengthening global impact through synchronized field operations.</p>
+          <div className="absolute top-4 right-4 opacity-20 scale-150">
             <Network size={64} className="text-white" />
           </div>
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 px-4 md:px-6 mt-6">
-        {/* Partner NGOs Column */}
-        <section className="lg:col-span-5 space-y-6">
-          <div className="flex justify-between items-baseline mb-2 px-2">
-            <h3 className="text-on-surface font-black text-xl tracking-tight uppercase">Partner NGOs</h3>
-            <span className="text-primary text-[11px] font-black uppercase tracking-widest bg-primary/5 px-3 py-1 rounded-full">ACTIVE (12)</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-            {partners.map((p, i) => (
-              <div key={i} className="flex items-center gap-5 bg-surface-container-lowest p-5 rounded-[24px] shadow-sm border border-outline-variant/5 hover:shadow-xl hover:translate-y-[-2px] transition-all group cursor-pointer">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 bg-surface-container-low shadow-inner border border-outline-variant/10">
-                  <img src={p.logo} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                </div>
-                <div className="flex-grow">
-                  <h4 className="text-on-surface font-black text-base tracking-tight">{p.name}</h4>
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {p.tags.map(tag => (
-                      <span key={tag} className="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-[10px] font-black uppercase tracking-widest">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-                <button className="p-3 bg-surface-container-low text-primary rounded-2xl hover:bg-primary hover:text-white transition-all">
-                  <ChevronRight size={20} />
-                </button>
+      <section className="mt-4 px-4">
+        <div className="flex justify-between items-baseline mb-4">
+          <h3 className="text-on-surface font-semibold text-lg tracking-tight">Partner NGOs</h3>
+          <span className="text-primary text-xs font-bold uppercase tracking-widest">Active (12)</span>
+        </div>
+        <div className="space-y-4">
+          {partners.map((p, i) => (
+            <div key={i} className="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-[16px] shadow-sm transition-transform active:scale-98">
+              <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container-low">
+                <img src={p.logo} alt={p.name} className="w-full h-full object-cover" />
               </div>
-            ))}
-          </div>
-          
-          <button className="w-full py-4 rounded-2xl border-2 border-dashed border-outline-variant/30 text-outline font-black text-sm uppercase tracking-widest hover:border-primary hover:text-primary transition-all">
-            + Add New Partner
-          </button>
-        </section>
-
-        {/* Forwarded Cases Column */}
-        <section className="lg:col-span-7 space-y-6">
-          <div className="flex justify-between items-baseline mb-2 px-2">
-            <h3 className="text-on-surface font-black text-xl tracking-tight uppercase">Forwarded Cases</h3>
-            <div className="flex gap-4">
-              <button className="text-primary font-black text-[11px] uppercase tracking-widest border-b-2 border-primary pb-1">Sent</button>
-              <button className="text-outline font-black text-[11px] uppercase tracking-widest pb-1 hover:text-on-surface transition-colors">Received</button>
+              <div className="flex-grow">
+                <h4 className="text-on-surface font-semibold text-sm">{p.name}</h4>
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {p.tags.map(tag => (
+                    <span key={tag} className="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-bold">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <button className="px-4 py-2 bg-surface-container-low text-primary font-bold text-xs rounded-[14px]">View</button>
             </div>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4">
-            {cases.map((c, i) => (
-              <div key={i} className="bg-surface-container-lowest p-6 rounded-[24px] shadow-sm border border-outline-variant/5 hover:shadow-xl transition-all">
-                <div className="flex justify-between items-start mb-4">
-                  <h5 className="text-on-surface font-black text-lg leading-tight pr-6">{c.title}</h5>
-                  <span className={`px-3 py-1.5 rounded-full ${c.status === 'Urgent' ? 'bg-error-container text-on-error-container' : 'bg-primary-container/20 text-primary'} text-[10px] font-black uppercase tracking-widest whitespace-nowrap shadow-sm`}>
-                    {c.status}
-                  </span>
-                </div>
-                <div className="flex items-center gap-4 text-on-surface-variant mb-6 bg-surface-container-low/50 p-3 rounded-xl">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-outline">From</span>
-                    <span className="text-xs font-black text-on-surface bg-white px-2 py-1 rounded-lg shadow-sm">{c.from}</span>
-                  </div>
-                  <ChevronRight size={14} className="text-outline" />
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-outline">To</span>
-                    <span className="text-xs font-black text-on-surface bg-white px-2 py-1 rounded-lg shadow-sm">{c.to}</span>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center pt-5 border-t border-outline-variant/10">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-                    <span className="text-outline font-black text-[10px] uppercase tracking-widest">{c.time}</span>
-                  </div>
-                  <button className="flex items-center gap-2 text-primary group">
-                    <span className="text-xs font-black uppercase tracking-widest group-hover:mr-1 transition-all">{c.action}</span>
-                    <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                  </button>
+      <section className="mt-8 px-4">
+        <h3 className="text-on-surface font-semibold text-lg tracking-tight mb-4">Forwarded Cases</h3>
+        <div className="flex gap-6 mb-6 border-b border-outline-variant/10">
+          <button className="relative pb-3 text-primary font-bold text-sm">
+            Sent
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary rounded-full"></div>
+          </button>
+          <button className="relative pb-3 text-on-surface-variant font-medium text-sm">Received</button>
+        </div>
+
+        <div className="space-y-4">
+          {cases.map((c, i) => (
+            <div key={i} className="bg-surface-container-lowest p-5 rounded-[16px] shadow-sm">
+              <div className="flex justify-between items-start mb-3">
+                <h5 className="text-on-surface font-bold text-sm leading-snug pr-4">{c.title}</h5>
+                <span className={`px-2 py-1 rounded-full ${c.status === 'Urgent' ? 'bg-error/10 text-error' : 'bg-primary/10 text-primary'} text-[10px] font-bold whitespace-nowrap`}>
+                  {c.status}
+                </span>
+              </div>
+              <div className="flex items-center gap-3 text-on-surface-variant mb-4">
+                <span className="text-[11px] font-semibold bg-surface-container px-2 py-1 rounded">{c.from}</span>
+                <ChevronRight size={12} />
+                <span className="text-[11px] font-semibold bg-surface-container px-2 py-1 rounded">{c.to}</span>
+              </div>
+              <div className="flex justify-between items-center pt-3 border-t border-outline-variant/10">
+                <span className="text-outline text-[11px]">{c.time}</span>
+                <div className="flex items-center gap-1 text-primary">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">{c.action}</span>
+                  <ChevronRight size={14} />
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-      </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <button className="fixed bottom-24 md:bottom-8 right-8 w-16 h-16 cta-gradient shadow-2xl flex items-center justify-center text-white z-50 active:scale-95 transition-all rounded-2xl hover:brightness-110 hover:scale-105">
-        <Plus size={32} />
+      <button className="fixed bottom-24 right-6 w-14 h-14 cta-gradient shadow-xl flex items-center justify-center text-white z-50 active:scale-95 transition-transform rounded-[16px]">
+        <Plus size={24} />
       </button>
     </motion.div>
   );

@@ -41,20 +41,20 @@ export default function Dashboard() {
       className="space-y-8 px-4 pt-4"
     >
       {/* Stats Grid */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="grid grid-cols-2 gap-4">
         {stats.map((stat, i) => (
-          <div key={i} className="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex justify-between items-start mb-4">
-              <div className="p-3 bg-surface-container-low rounded-xl">
-                <stat.icon size={24} className="text-primary" />
+          <div key={i} className="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/10 shadow-sm">
+            <div className="flex justify-between items-start mb-2">
+              <div className="p-2 bg-surface-container-low rounded-xl">
+                <stat.icon size={20} className="text-primary" />
               </div>
-              <div className="flex items-center text-primary text-xs font-bold bg-primary/5 px-2 py-1 rounded-full">
-                <span className="text-[10px] mr-1">▲</span>
+              <div className="flex items-center text-primary text-xs font-semibold">
+                <span className="text-[10px] mr-0.5">▲</span>
                 <span>{stat.trend}</span>
               </div>
             </div>
-            <p className="text-xs font-bold text-on-surface-variant/70 uppercase tracking-widest">{stat.label}</p>
-            <h3 className="text-3xl font-black text-on-surface mt-1">{stat.value}</h3>
+            <p className="text-[11px] font-medium text-on-surface-variant/70 uppercase tracking-wider">{stat.label}</p>
+            <h3 className="text-2xl font-bold text-on-surface mt-1">{stat.value}</h3>
           </div>
         ))}
       </section>
@@ -62,27 +62,27 @@ export default function Dashboard() {
       {/* Priority Issues */}
       <section className="space-y-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-xl font-black tracking-tight text-on-surface">Priority Issues</h2>
-          <button className="text-primary text-sm font-bold hover:underline">See all</button>
+          <h2 className="text-lg font-bold tracking-tight text-on-surface">Priority Issues</h2>
+          <button className="text-primary text-sm font-semibold">See all</button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex overflow-x-auto gap-4 no-scrollbar -mx-4 px-4">
           {priorityIssues.map((issue, i) => (
-            <div key={i} className={`bg-surface-container-lowest p-6 rounded-2xl border-l-8 ${issue.borderColor} shadow-sm hover:translate-y-[-2px] transition-transform`}>
-              <div className="flex justify-between items-start mb-4">
-                <span className={`px-3 py-1 ${issue.category === 'Medical' ? 'bg-error/10 text-error' : 'bg-secondary-container/10 text-on-secondary-container'} text-[11px] font-black rounded-full uppercase tracking-widest`}>
+            <div key={i} className={`min-w-[280px] bg-surface-container-lowest p-5 rounded-2xl border-l-4 ${issue.borderColor} shadow-sm`}>
+              <div className="flex justify-between items-start mb-3">
+                <span className={`px-2 py-1 ${issue.category === 'Medical' ? 'bg-error/10 text-error' : 'bg-secondary-container/10 text-on-secondary-container'} text-[10px] font-bold rounded-full uppercase tracking-widest`}>
                   {issue.category}
                 </span>
-                <span className="text-error font-black text-[11px] uppercase tracking-wider">{issue.urgency}</span>
+                <span className="text-error font-bold text-[10px] uppercase">{issue.urgency}</span>
               </div>
-              <h4 className="text-lg font-black text-on-surface leading-tight mb-6">{issue.title}</h4>
-              <div className="flex items-center justify-between text-on-surface-variant pt-4 border-t border-outline-variant/5">
+              <h4 className="text-base font-bold text-on-surface leading-tight">{issue.title}</h4>
+              <div className="mt-4 flex items-center justify-between text-on-surface-variant">
                 <div className="flex items-center gap-2">
-                  <MapPin size={16} className="text-primary" />
-                  <span className="text-sm font-bold">{issue.location}</span>
+                  <MapPin size={14} />
+                  <span className="text-xs font-medium">{issue.location}</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Users size={16} className="text-primary" />
-                  <span className="text-sm font-bold">{issue.affected}</span>
+                <div className="flex items-center gap-1">
+                  <Users size={14} />
+                  <span className="text-xs font-bold">{issue.affected}</span>
                 </div>
               </div>
             </div>
@@ -92,18 +92,18 @@ export default function Dashboard() {
 
       {/* Tasks Today */}
       <section className="space-y-4">
-        <h2 className="text-xl font-black tracking-tight text-on-surface">Your Tasks Today</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <h2 className="text-lg font-bold tracking-tight text-on-surface">Your Tasks Today</h2>
+        <div className="space-y-3">
           {tasks.map((task, i) => (
-            <div key={i} className="group bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-5 border border-outline-variant/10 hover:bg-white hover:shadow-lg transition-all active:scale-[0.98]">
-              <div className="w-14 h-14 bg-surface-container-low rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-primary/10 transition-colors">
-                <task.icon size={28} className="text-primary" />
+            <div key={i} className="group bg-surface-container-lowest p-4 rounded-2xl flex items-center gap-4 border border-outline-variant/10 hover:bg-white transition-all active:scale-[0.98] shadow-sm">
+              <div className="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center shrink-0">
+                <task.icon size={24} className="text-primary" />
               </div>
               <div className="flex-1 min-w-0">
-                <h5 className="text-base font-black text-on-surface truncate">{task.title}</h5>
-                <p className="text-xs text-on-surface-variant font-bold mt-1">{task.meta}</p>
+                <h5 className="text-sm font-bold text-on-surface truncate">{task.title}</h5>
+                <p className="text-[11px] text-on-surface-variant font-medium">{task.meta}</p>
               </div>
-              <span className={`px-3 py-1.5 ${task.status === 'In Progress' ? 'bg-primary/10 text-primary' : 'bg-surface-container-high text-on-surface-variant'} text-[10px] font-black rounded-xl uppercase tracking-widest`}>
+              <span className={`px-2.5 py-1 ${task.status === 'In Progress' ? 'bg-primary/10 text-primary' : 'bg-surface-container-high text-on-surface-variant'} text-[10px] font-bold rounded-lg uppercase`}>
                 {task.status}
               </span>
             </div>

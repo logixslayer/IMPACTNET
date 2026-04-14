@@ -38,47 +38,38 @@ export default function Volunteers() {
       <section className="space-y-4">
         <div className="flex justify-between items-center">
           <h2 className="text-sm font-bold uppercase tracking-widest text-outline">Active Volunteers</h2>
-          <span className="text-xs font-medium text-primary cursor-pointer hover:underline">Sort by distance</span>
+          <span className="text-xs font-medium text-primary">Sort by distance</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {volunteers.map((v, i) => (
-            <div key={i} className="bg-surface-container-lowest p-5 rounded-[20px] flex flex-col gap-4 shadow-sm hover:shadow-md transition-all border border-outline-variant/5">
-              <div className="flex items-start gap-4">
-                <div className={`w-14 h-14 rounded-2xl bg-${v.color}-100 flex items-center justify-center flex-shrink-0 text-${v.color}-800 font-black text-xl shadow-inner`}>
-                  {v.initial}
+        {volunteers.map((v, i) => (
+          <div key={i} className="bg-surface-container-lowest p-4 rounded-[16px] flex items-start gap-4 shadow-sm transition-transform active:scale-[0.98]">
+            <div className={`w-12 h-12 rounded-full bg-${v.color}-100 flex items-center justify-center flex-shrink-0 text-${v.color}-800 font-bold text-lg`}>
+              {v.initial}
+            </div>
+            <div className="flex-grow">
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="font-bold text-on-surface leading-tight">{v.name}</h3>
+                  <p className="text-xs text-on-surface-variant font-medium mt-0.5">{v.role}</p>
                 </div>
-                <div className="flex-grow min-w-0">
-                  <div className="flex justify-between items-start">
-                    <div className="truncate">
-                      <h3 className="font-black text-on-surface leading-tight truncate">{v.name}</h3>
-                      <p className="text-xs text-on-surface-variant font-bold mt-0.5">{v.role}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 mt-2 text-outline">
-                    <MapPin size={14} className="text-primary" />
-                    <span className="text-xs font-bold">{v.location}</span>
-                  </div>
+                <div className={`${v.status === 'Available Now' ? 'bg-emerald-100/50 text-primary' : 'bg-surface-container text-outline'} px-2 py-1 rounded-full flex items-center gap-1`}>
+                  {v.status === 'Available Now' && <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>}
+                  <span className="text-[10px] font-bold uppercase">{v.status}</span>
                 </div>
               </div>
-              
-              <div className="flex items-center justify-between pt-4 border-t border-outline-variant/5">
-                <div className={`${v.status === 'Available Now' ? 'bg-emerald-100/50 text-primary' : 'bg-surface-container text-outline'} px-3 py-1 rounded-full flex items-center gap-1.5`}>
-                  {v.status === 'Available Now' && <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>}
-                  <span className="text-[10px] font-black uppercase tracking-wider">{v.status}</span>
-                </div>
-                <div className="flex gap-2">
-                  <button className="w-10 h-10 border border-outline-variant/30 flex items-center justify-center rounded-xl text-primary hover:bg-primary/5 transition-colors">
-                    <MessageSquare size={18} />
-                  </button>
-                  <button className="px-6 h-10 bg-primary-container text-white text-xs font-black rounded-xl shadow-sm hover:brightness-110 active:scale-95 transition-all">
-                    Assign
-                  </button>
-                </div>
+              <div className="flex items-center gap-1 mt-2 text-outline">
+                <MapPin size={12} />
+                <span className="text-xs">{v.location}</span>
+              </div>
+              <div className="mt-4 flex gap-2">
+                <button className="flex-grow h-9 bg-primary-container text-white text-xs font-bold rounded-[14px] shadow-sm hover:brightness-105 active:scale-95 transition-all">Assign</button>
+                <button className="w-9 h-9 border border-outline-variant/30 flex items-center justify-center rounded-[14px] text-primary">
+                  <MessageSquare size={16} />
+                </button>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </section>
 
       {/* Hint */}
